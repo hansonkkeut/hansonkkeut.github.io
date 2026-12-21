@@ -433,7 +433,7 @@
     /* ===== App Cards Grid ===== */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
@@ -714,6 +714,58 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
+    }
+
+    .update-app-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background-color: var(--bg-gray);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .update-app-tab {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-white);
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .update-app-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--navy);
+    }
+
+    .update-app-tab.is-active {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .app-card-sublink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      width: 100%;
+      padding: 4px 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.14s ease;
+    }
+
+    .app-card-sublink:hover {
+      color: var(--navy);
+      text-decoration: underline;
     }
 
     .board-list {
@@ -1467,6 +1519,10 @@
               </h3>
               <span class="board-count" id="updateCount"></span>
             </div>
+            <div class="update-app-tabs" role="tablist" aria-label="앱별 업데이트 내역 선택">
+              <button type="button" class="update-app-tab is-active" role="tab" aria-selected="true" data-update-app="loan">한손끝 대출 매니저</button>
+              <button type="button" class="update-app-tab" role="tab" aria-selected="false" data-update-app="gifticon">한손끝 기프티콘 매니저</button>
+            </div>
             <ul class="board-list" id="updateList"></ul>
           </div>
         </div>
@@ -1577,8 +1633,8 @@
         id: 'loan',
         title: `${BRAND_CONFIG.name} 대출`,
         subTitle: '매니저',
-        version: 'v1.1.1',
-        statusText: '출시 준비 중',
+        version: 'v1.1.2',
+        statusText: '비공개 테스트 준비',
         statusType: 'emerald',
         symbolTheme: 'navy',
         iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>`,
@@ -1591,7 +1647,7 @@
         detailHtml: `
           <p><strong>${BRAND_CONFIG.name} 대출</strong>은 외부 서버 연결이나 로그인 없이 스마트폰 기기 안에서 안전하게 대출 이자와 상환 일정을 관리할 수 있는 오프라인 계산기입니다.</p>
           <table class="modal-spec-table">
-            <tr><th>버전 정보</th><td>v1.1.1 (출시 준비 중)</td></tr>
+            <tr><th>버전 정보</th><td>v1.1.2 (비공개 테스트 준비)</td></tr>
             <tr><th>지원 환경</th><td>Android (Google Play 연결 예정)</td></tr>
             <tr><th>저장 방식</th><td>기기 내부 오프라인 저장 (서버 미전송)</td></tr>
             <tr><th>파일 내보내기</th><td>엑셀(.xlsx) 저장 지원</td></tr>
@@ -1605,6 +1661,42 @@
           </ul>
           <div class="modal-callout">
             본 앱에서 계산된 금액은 입력 조건을 기준으로 산출된 참고용 정보입니다. 실제 금융기관의 납입금 및 이자는 일수 계산 방식, 휴일 조정 등에 따라 소폭 차이가 있을 수 있습니다.
+          </div>
+        `
+      },
+      {
+        id: 'gifticon',
+        title: `${BRAND_CONFIG.name} 기프티콘`,
+        subTitle: '매니저',
+        version: 'v1.0.0',
+        statusText: '개발 중',
+        statusType: 'navy',
+        symbolTheme: 'emerald',
+        iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`,
+        shortDesc: '100% 오프라인 기프티콘 보관함·계산대 바코드/원본 보기, 만료 알림과 금액권 잔액 차감을 안전하게 관리하는 앱입니다.',
+        features: [
+          '계산대 바코드·원본 보기 및 만료 알림(D-7·D-3·D-1)',
+          '금액권 잔액 차감·이력 및 카드/리스트 보기 전환',
+          '보안 잠금(PIN·생체인증·30초 유예 재잠금)'
+        ],
+        detailHtml: `
+          <p><strong>${BRAND_CONFIG.name} 기프티콘 매니저</strong>는 회원가입이나 외부 서버 전송 없이 스마트폰 내부에만 안전하게 기프티콘을 보관하고 관리하는 오프라인 보관함 앱입니다.</p>
+          <table class="modal-spec-table">
+            <tr><th>버전 정보</th><td>v1.0.0 (개발 중)</td></tr>
+            <tr><th>지원 환경</th><td>Android (출시 준비 예정)</td></tr>
+            <tr><th>저장 방식</th><td>100% 오프라인 기기 저장 (서버 미전송)</td></tr>
+            <tr><th>이용 구조</th><td>무료 3장 · Pro(2,900원 1회 결제)</td></tr>
+          </table>
+          <h4>주요 기능</h4>
+          <ul>
+            <li>계산대 바코드·원본 보기 및 만료 알림(D-7·D-3·D-1)</li>
+            <li>금액권 잔액 차감·차감 이력 및 인앱 커스텀 달력</li>
+            <li>선물하기 공유(원본 우선·없으면 바코드 PNG) 및 선물 완료 상태 구분</li>
+            <li>카드형(2열)/리스트형(1열) 보기 전환, 분류·수령경로 기타 직접 입력</li>
+            <li>보안 잠금(4자리 PIN·생체인증·30초 유예 재잠금)</li>
+          </ul>
+          <div class="modal-callout">
+            개발 및 안정화 점검 진행 중이며, 변경 사항은 아래 <strong>업데이트 내역 &gt; 한손끝 기프티콘 매니저</strong> 탭에서 확인하실 수 있습니다.
           </div>
         `
       }
@@ -1661,43 +1753,84 @@
       }
     ];
 
-    /* 업데이트 내역 데이터 (v1.1.1 · v1.1.0) */
-    const UPDATE_DATA = [
-      {
-        id: 'u-111',
-        category: 'v1.1.1',
-        date: '2026-12-21',
-        title: `${BRAND_CONFIG.name} 대출 v1.1.1 업데이트 안내`,
-        bodyHtml: `
-          <p><strong>${BRAND_CONFIG.name} 대출 v1.1.1</strong> 버전에서는 한손끝 리브랜딩과 출시 전 기능·UI가 통합 반영되었습니다.</p>
-          <h4>주요 변경 내용</h4>
-          <ul>
-            <li>거치 기간 공란 기본값 및 미입력 저장 지원</li>
-            <li>설정 하단 버전 배지 단순화</li>
-            <li>우대금리 기본 전체 적용 · 수동 체크리스트 분리 · 홈 카드 단일 표기</li>
-            <li>상단 간편 계산기 추가 및 글자 크기 설정 이동·유지</li>
-          </ul>
-          <div class="modal-callout">
-            비공개 테스트 및 정식 출시 일정에 맞춰 최신 안정화 버전으로 제공됩니다.
-          </div>
-        `
-      },
-      {
-        id: 'u-110',
-        category: 'v1.1.0',
-        date: '이전 버전',
-        title: `${BRAND_CONFIG.name} 대출 v1.1.0 첫 개발 버전 안내`,
-        bodyHtml: `
-          <p><strong>${BRAND_CONFIG.name} 대출 v1.1.0</strong> 첫 개발 버전의 기본 구성입니다.</p>
-          <h4>주요 기능</h4>
-          <ul>
-            <li>오프라인 대출 상환 일정 자동 생성</li>
-            <li>거치 기간 설정 지원</li>
-            <li>이자 계산기 기본 기능 제공</li>
-          </ul>
-        `
-      }
-    ];
+    /* 앱별 업데이트 내역 데이터 (절대 섞이지 않도록 앱 ID로 분리) */
+    const UPDATE_DATA_BY_APP = {
+      loan: [
+        {
+          id: 'loan-112',
+          category: 'v1.1.2',
+          date: '2026-12-21',
+          title: `${BRAND_CONFIG.name} 대출 v1.1.2 보안 강화 업데이트 안내`,
+          bodyHtml: `
+            <p><strong>${BRAND_CONFIG.name} 대출 v1.1.2</strong> 버전에서는 보안 기능이 강화되었습니다.</p>
+            <h4>주요 변경 내용</h4>
+            <ul>
+              <li>백그라운드 복귀 시 보안 재잠금 적용 (홈 버튼·다른 앱 전환 후 복귀)</li>
+              <li>최근 앱 미리보기 화면 보호 가림막 적용</li>
+            </ul>
+            <div class="modal-callout">
+              비공개 테스트 및 정식 출시 일정에 맞춰 최신 안정화 버전으로 제공됩니다.
+            </div>
+          `
+        },
+        {
+          id: 'loan-111',
+          category: 'v1.1.1',
+          date: '2026-12-21',
+          title: `${BRAND_CONFIG.name} 대출 v1.1.1 업데이트 안내`,
+          bodyHtml: `
+            <p><strong>${BRAND_CONFIG.name} 대출 v1.1.1</strong> 버전에서는 한손끝 리브랜딩과 출시 전 기능·UI가 통합 반영되었습니다.</p>
+            <h4>주요 변경 내용</h4>
+            <ul>
+              <li>거치 기간 공란 기본값 및 미입력 저장 지원</li>
+              <li>설정 하단 버전 배지 단순화</li>
+              <li>우대금리 기본 전체 적용 · 수동 체크리스트 분리 · 홈 카드 단일 표기</li>
+              <li>상단 간편 계산기 추가 및 글자 크기 설정 이동·유지</li>
+            </ul>
+            <div class="modal-callout">
+              비공개 테스트 및 정식 출시 일정에 맞춰 최신 안정화 버전으로 제공됩니다.
+            </div>
+          `
+        },
+        {
+          id: 'loan-110',
+          category: 'v1.1.0',
+          date: '이전 버전',
+          title: `${BRAND_CONFIG.name} 대출 v1.1.0 첫 개발 버전 안내`,
+          bodyHtml: `
+            <p><strong>${BRAND_CONFIG.name} 대출 v1.1.0</strong> 첫 개발 버전의 기본 구성입니다.</p>
+            <h4>주요 기능</h4>
+            <ul>
+              <li>오프라인 대출 상환 일정 자동 생성</li>
+              <li>거치 기간 설정 지원</li>
+              <li>이자 계산기 기본 기능 제공</li>
+            </ul>
+          `
+        }
+      ],
+      gifticon: [
+        {
+          id: 'gifticon-100',
+          category: 'v1.0.0',
+          date: '2026-12-21',
+          title: `${BRAND_CONFIG.name} 기프티콘 매니저 v1.0.0 첫 개발 버전 안내`,
+          bodyHtml: `
+            <p><strong>${BRAND_CONFIG.name} 기프티콘 매니저 v1.0.0</strong> 첫 개발 버전의 주요 구성입니다.</p>
+            <h4>주요 변경 내용</h4>
+            <ul>
+              <li>첫 개발 버전 (100% 오프라인 기프티콘 보관함·계산대 바코드/원본 보기)</li>
+              <li>만료 알림(D-7·D-3·D-1), 금액권 잔액 차감·차감 이력, 인앱 커스텀 달력</li>
+              <li>선물하기 공유(원본 우선·없으면 바코드 PNG) 및 선물 완료 상태 구분</li>
+              <li>카드형(2열)/리스트형(1열) 보기 전환, 분류·수령경로 기타 직접 입력</li>
+              <li>보안 잠금(4자리 PIN·생체인증·30초 유예 재잠금), 무료 3장·Pro(2,900원 1회 결제) 구조</li>
+            </ul>
+            <div class="modal-callout">
+              현재 개발 진행 중이며, 비공개 테스트 및 출시 일정은 공지사항을 통해 안내해 드릴 예정입니다.
+            </div>
+          `
+        }
+      ]
+    };
 
     /* 정책 문서 샘플 데이터 */
     const POLICIES = {
@@ -1781,7 +1914,7 @@
             <ul class="app-features">${featureItems}</ul>
             <div class="app-card-actions">
               <button type="button" class="btn btn-outline btn-sm" data-action="app-detail" data-app-id="${app.id}">상세 보기</button>
-              <button type="button" class="btn ${downloadBtnClass} btn-sm" data-action="store-prep" data-app-title="${app.subTitle ? `${app.title} ${app.subTitle}` : app.title}">${downloadLabel}</button>
+              <button type="button" class="btn ${downloadBtnClass} btn-sm" data-action="jump-updates" data-update-app="${app.id}">업데이트 내역</button>
             </div>
           </article>
         `;
@@ -1805,11 +1938,44 @@
       grid.innerHTML = cardsHtml + placeholderHtml;
     }
 
+    let activeUpdateApp = 'loan';
+
+    function renderUpdateList() {
+      const updateList = document.getElementById('updateList');
+      const items = UPDATE_DATA_BY_APP[activeUpdateApp] || [];
+      document.getElementById('updateCount').textContent = `총 ${items.length}건`;
+
+      updateList.innerHTML = items.map(item => `
+        <li class="board-item">
+          <button type="button" class="board-row-btn" data-action="board-detail" data-board="update" data-update-app="${activeUpdateApp}" data-id="${item.id}">
+            <span class="board-row-left">
+              <span class="board-cat cat-update">${item.category}</span>
+              <span class="board-row-title">${item.title}</span>
+            </span>
+            <span class="board-row-date">${item.date}</span>
+          </button>
+        </li>
+      `).join('');
+    }
+
+    function switchUpdateApp(appId) {
+      if (!UPDATE_DATA_BY_APP[appId]) return;
+      activeUpdateApp = appId;
+      document.querySelectorAll('.update-app-tab').forEach(btn => {
+        const isActive = btn.dataset.updateApp === appId;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      renderUpdateList();
+    }
+
+    document.querySelectorAll('.update-app-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchUpdateApp(btn.dataset.updateApp));
+    });
+
     function renderBoards() {
       const noticeList = document.getElementById('noticeList');
-      const updateList = document.getElementById('updateList');
       document.getElementById('noticeCount').textContent = `총 ${NOTICE_DATA.length}건`;
-      document.getElementById('updateCount').textContent = `총 ${UPDATE_DATA.length}건`;
 
       noticeList.innerHTML = NOTICE_DATA.map(item => `
         <li class="board-item">
@@ -1823,17 +1989,7 @@
         </li>
       `).join('');
 
-      updateList.innerHTML = UPDATE_DATA.map(item => `
-        <li class="board-item">
-          <button type="button" class="board-row-btn" data-action="board-detail" data-board="update" data-id="${item.id}">
-            <span class="board-row-left">
-              <span class="board-cat cat-update">${item.category}</span>
-              <span class="board-row-title">${item.title}</span>
-            </span>
-            <span class="board-row-date">${item.date}</span>
-          </button>
-        </li>
-      `).join('');
+      renderUpdateList();
     }
 
     /* ===== 모달 제어 ===== */
@@ -1968,8 +2124,20 @@
         });
       }
 
+      if (action === 'jump-updates') {
+        const appId = trigger.dataset.updateApp || 'loan';
+        switchBoardTab('update');
+        switchUpdateApp(appId);
+        const boardsSection = document.getElementById('boards');
+        if (boardsSection) {
+          boardsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
+
       if (action === 'board-detail') {
-        const source = trigger.dataset.board === 'update' ? UPDATE_DATA : NOTICE_DATA;
+        const appId = trigger.dataset.updateApp || activeUpdateApp;
+        const source = trigger.dataset.board === 'update' ? (UPDATE_DATA_BY_APP[appId] || []) : NOTICE_DATA;
         const post = source.find(item => item.id === trigger.dataset.id);
         if (!post) return;
         openModal({
