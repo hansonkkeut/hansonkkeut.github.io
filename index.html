@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한손끝 | 한손끝 스튜디오</title>
+  <meta name="description" content="로그인 없이, 서버 없이. 내 폰에서 안전하게 사용하는 오프라인 앱 브랜드 한손끝 공식 홈페이지입니다." />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-hover: #163858;
+      --navy-soft: #EEF3F8;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: #ECFDF5;
+      --bg-white: #FFFFFF;
+      --bg-gray: #F7F9FB;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --max-width: 1120px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 41, 66, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 41, 66, 0.07);
+      --shadow-modal: 0 16px 40px rgba(15, 41, 66, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 68px;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== Header / GNB ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 14px;
+      background-color: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .app-name-sub {
+      font-size: 0.88em;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 3px;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .desktop-nav a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a:focus-visible {
+      color: var(--navy);
+    }
+
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background-color: var(--navy);
+      transform: scaleX(0);
+      transition: transform 0.18s ease;
+    }
+
+    .desktop-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    .mobile-nav {
+      display: none;
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--bg-gray);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav a:hover {
+      background-color: var(--bg-gray);
+      color: var(--navy);
+    }
+
+    /* ===== Hero Section ===== */
+    .hero-section {
+      background-color: var(--bg-gray);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0 40px;
+    }
+
+    .brand-banner {
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: linear-gradient(180deg, #F0F4F7 0%, #E2E9EF 100%);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      min-height: 310px;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: right center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .brand-banner-text {
+      position: relative;
+      z-index: 1;
+      max-width: 54%;
+      padding: 40px 24px 40px 44px;
+    }
+
+    .brand-banner-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      margin-bottom: 12px;
+    }
+
+    .brand-banner-sub {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin-bottom: 24px;
+      max-width: 440px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid var(--navy);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-hover);
+      border-color: var(--navy-hover);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--navy-soft);
+      border-color: var(--navy);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-emerald-outline {
+      background-color: #FFFFFF;
+      color: var(--emerald-hover);
+      border: 1px solid #6EE7B7;
+    }
+
+    .btn-emerald-outline:hover {
+      background-color: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+
+    .btn-disabled-look {
+      background-color: #F1F5F9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-disabled-look:hover {
+      background-color: #E2E8F0;
+      color: var(--text-sub);
+    }
+
+    /* Compact 3-Column Principles Bar */
+    .principles-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .principle-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .principle-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background-color: var(--navy-soft);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .principle-text strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .principle-text span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ===== Sections Common ===== */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-gray {
+      background-color: var(--bg-gray);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .section-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .section-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ===== App Cards Grid ===== */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .app-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .app-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .app-symbol {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-symbol-navy {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .app-symbol-emerald {
+      background-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .app-symbol-muted {
+      background-color: var(--bg-gray);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .badge-navy {
+      background-color: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #CBD5E1;
+    }
+
+    .badge-emerald {
+      background-color: var(--emerald-soft);
+      color: var(--emerald-hover);
+      border: 1px solid #A7F3D0;
+    }
+
+    .badge-gray {
+      background-color: #F1F5F9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .app-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .app-desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .app-features {
+      border-top: 1px solid var(--bg-gray);
+      padding-top: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .app-features li {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .app-features li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+    }
+
+    .app-card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .app-card-actions.single {
+      grid-template-columns: 1fr;
+    }
+
+    /* Placeholder Card */
+    .app-card-placeholder {
+      background-color: var(--bg-gray);
+      border: 1px dashed var(--border-strong);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 280px;
+    }
+
+    .app-card-placeholder:hover {
+      box-shadow: none;
+      border-color: var(--border-strong);
+    }
+
+    .placeholder-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .placeholder-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 240px;
+    }
+
+    /* ===== Closed Tester Section ===== */
+    .tester-section {
+      padding: 0 0 64px;
+      background-color: var(--bg-white);
+    }
+
+    .tester-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .tester-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tester-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .tester-desc {
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .tester-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .tester-action {
+      flex-shrink: 0;
+    }
+
+    /* ===== Boards (Notice & Update) ===== */
+    .board-mobile-tabs {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 16px;
+      background-color: var(--bg-white);
+    }
+
+    .board-tab-btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      background-color: var(--bg-white);
+      border-bottom: 2px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .board-tab-btn.is-active {
+      color: var(--navy);
+      background-color: var(--navy-soft);
+      border-bottom-color: var(--navy);
+    }
+
+    .boards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .board-panel {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background-color: var(--bg-white);
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .board-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .board-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .board-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .board-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .board-item:last-child {
+      border-bottom: none;
+    }
+
+    .board-row-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 20px;
+      text-align: left;
+      background-color: var(--bg-white);
+      transition: background-color 0.14s ease;
+    }
+
+    .board-row-btn:hover,
+    .board-row-btn:focus-visible {
+      background-color: var(--bg-gray);
+    }
+
+    .board-row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .board-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cat-notice {
+      background-color: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .cat-update {
+      background-color: var(--emerald-soft);
+      color: var(--emerald-hover);
+    }
+
+    .board-row-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.45;
+      min-width: 0;
+      flex: 1;
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .board-row-btn:hover .board-row-title {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .board-row-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ===== Trust Strip ===== */
+    .trust-strip {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 24px 0;
+    }
+
+    .trust-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 20px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #F8FAFC;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .trust-pill svg {
+      color: #34D399;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .trust-strip {
+        padding: 22px 0;
+      }
+
+      .trust-strip-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 12px;
+      }
+
+      .trust-pill {
+        font-size: 0.86rem;
+        gap: 6px;
+      }
+    }
+
+    /* ===== Support & Footer ===== */
+    .site-footer {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border);
+      padding: 40px 0 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand-info {
+      max-width: 440px;
+    }
+
+    .footer-brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .footer-support-box {
+      background-color: var(--bg-gray);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      min-width: 280px;
+    }
+
+    .footer-support-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .footer-support-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .footer-support-row span.label {
+      color: var(--text-muted);
+    }
+
+    .footer-support-row button.copy-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald-hover);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links button {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .footer-links button:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    .footer-divider {
+      width: 1px;
+      height: 12px;
+      background-color: var(--border-strong);
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: 86vh;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-gray);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .modal-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background-color: var(--border);
+      color: var(--navy);
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .modal-body p {
+      margin-bottom: 12px;
+    }
+
+    .modal-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-body h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 18px 0 8px;
+    }
+
+    .modal-body h4:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: var(--text-sub);
+    }
+
+    .modal-body li {
+      margin-bottom: 5px;
+    }
+
+    .modal-callout {
+      background-color: var(--bg-gray);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.87rem;
+      color: var(--text-sub);
+      margin-top: 14px;
+    }
+
+    .modal-spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.86rem;
+    }
+
+    .modal-spec-table th,
+    .modal-spec-table td {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .modal-spec-table th {
+      width: 30%;
+      background-color: var(--bg-gray);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background-color: var(--bg-white);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 400;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 960px) {
+      .brand-banner-text {
+        max-width: 58%;
+        padding: 32px 20px 32px 28px;
+      }
+
+      .brand-banner-title {
+        font-size: 1.75rem;
+      }
+
+      .apps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .hero-section {
+        padding: 20px 0 40px;
+      }
+
+      .brand-banner {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+        margin-bottom: 16px;
+        border-radius: 10px;
+      }
+
+      .brand-banner-text {
+        max-width: 100%;
+        padding: 26px 20px 18px;
+      }
+
+      .brand-banner-title {
+        font-size: 1.62rem;
+        margin-bottom: 10px;
+      }
+
+      .brand-banner-sub {
+        font-size: 0.92rem;
+        margin-bottom: 18px;
+      }
+
+      .brand-banner-text .btn {
+        width: 100%;
+      }
+
+      .brand-banner-bg {
+        position: relative;
+        inset: auto;
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: 82% center;
+      }
+
+      .principles-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .tester-section {
+        padding: 0 0 48px;
+      }
+
+      .tester-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 20px;
+        gap: 18px;
+      }
+
+      .tester-action,
+      .tester-action .btn {
+        width: 100%;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .board-mobile-tabs {
+        display: flex;
+      }
+
+      .boards-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .board-panel {
+        display: none;
+      }
+
+      .board-panel.is-mobile-active {
+        display: block;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .footer-support-box {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .app-card-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .board-row-btn {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 14px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 상단 내비게이션 바 ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="홈으로 이동">
+        <span class="brand-icon" aria-hidden="true">
+          <!-- 손이 스마트폰을 감싼 간결한 SVG 로고 -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="2.5" width="8" height="14" rx="1.8" fill="#0F2942" stroke="#FFFFFF" />
+            <line x1="11" y1="13.8" x2="13" y2="13.8" stroke="#34D399" stroke-width="2" />
+            <path d="M5 11.5v4.5a4.5 4.5 0 0 0 4.5 4.5h5A4.5 4.5 0 0 0 19 16v-2.2" />
+            <path d="M5 12.2l1.8-1.5" />
+            <path d="M19 13.8l-1.5-1.2" />
+          </svg>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name" data-brand="name">한손끝</span>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-sub" data-brand="shortMaker">스튜디오</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="#apps">앱 소개</a>
+        <a href="#boards" data-board-nav="notice">공지사항</a>
+        <a href="#boards" data-board-nav="update">업데이트 내역</a>
+        <a href="#support">고객지원</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+      <a href="#apps">앱 소개</a>
+      <a href="#boards" data-board-nav="notice">공지사항</a>
+      <a href="#boards" data-board-nav="update">업데이트 내역</a>
+      <a href="#support">고객지원</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ===== 통합 히어로 섹션 ===== -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="brand-banner">
+          <div class="brand-banner-text">
+            <h1 class="brand-banner-title">
+              로그인 없이, 서버 없이.<br />
+              내 폰에서 안전하게
+            </h1>
+            <p class="brand-banner-sub">
+              일상과 실무를 단순하게 정리해 기기 안에서 안전하게 동작하는 <span data-brand="name">한손끝</span> 앱입니다.
+            </p>
+            <button type="button" class="btn btn-primary" data-action="store-prep" data-app-title="한손끝 대출">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.47 1.47 0 0 1-.61-1.193V3.007c0-.476.23-.91.609-1.193zm11.24 11.242l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.842-2.142zM6.214 2.309l10.937 6.333-2.302 2.302-8.635-8.635z" />
+              </svg>
+              Google Play 출시 준비 중
+            </button>
+          </div>
+          <img class="brand-banner-bg" src="data:image/webp;base64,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" alt="한손끝 앱 주요 화면을 표현한 일러스트" width="1024" height="576" />
+        </div>
+
+        <div class="principles-bar" aria-label="3대 원칙">
+          <div class="principle-card">
+            <span class="principle-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </span>
+            <div class="principle-text">
+              <strong>오프라인 기기 저장</strong>
+              <span>모든 계산 결과와 개인 기록은 외부로 전송되지 않고 기기 내부에만 저장됩니다.</span>
+            </div>
+          </div>
+          <div class="principle-card">
+            <span class="principle-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <line x1="18" y1="8" x2="23" y2="13" />
+                <line x1="23" y1="8" x2="18" y2="13" />
+              </svg>
+            </span>
+            <div class="principle-text">
+              <strong>회원가입 없음</strong>
+              <span>별도의 계정 생성이나 본인인증 절차 없이, 설치 후 바로 사용할 수 있습니다.</span>
+            </div>
+          </div>
+          <div class="principle-card">
+            <span class="principle-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </span>
+            <div class="principle-text">
+              <strong>개인정보 미수집</strong>
+              <span>이용자의 입력 정보와 금융 데이터를 수집하거나 서버에 보관하지 않습니다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 시리즈 앱 소개 섹션 ===== -->
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <h2 class="section-title">앱 소개</h2>
+            <p class="section-subtitle">일상과 실무의 흐름을 단순하게 정리해, 기기 안에서 안전하게 동작하도록 만든 <span data-brand="name">한손끝</span> 앱입니다.</p>
+          </div>
+          <span class="section-meta">Android 지원 예정</span>
+        </div>
+
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== 비공개 테스터 모집 섹션 ===== -->
+    <section class="tester-section" id="tester" aria-labelledby="testerTitle">
+      <div class="container">
+        <div class="tester-card">
+          <div class="tester-content">
+            <h2 class="tester-title" id="testerTitle">비공개 테스터 모집</h2>
+            <p class="tester-desc">정식 출시 전 먼저 사용해 보실 분을 모집합니다. 신청은 구글 폼으로 안전하게 접수됩니다.</p>
+            <p class="tester-note">Google Play 계정 이메일만 수집하며, 테스트 종료 후 파기합니다.</p>
+          </div>
+          <div class="tester-action">
+            <button type="button" class="btn btn-primary" data-action="tester-apply">구글 폼으로 신청하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 공지사항 / 업데이트 내역 게시판 ===== -->
+    <section class="section section-gray" id="boards">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <h2 class="section-title">소식 및 업데이트</h2>
+            <p class="section-subtitle">공지사항과 버전별 변경 내역입니다.</p>
+          </div>
+          <span class="section-meta">항목 클릭 시 상세 보기</span>
+        </div>
+
+        <!-- 모바일 탭 전환 -->
+        <div class="board-mobile-tabs" role="tablist" aria-label="게시판 선택">
+          <button type="button" class="board-tab-btn is-active" role="tab" aria-selected="true" data-tab="notice">공지사항</button>
+          <button type="button" class="board-tab-btn" role="tab" aria-selected="false" data-tab="update">업데이트 내역</button>
+        </div>
+
+        <div class="boards-grid">
+          <!-- 공지사항 패널 -->
+          <div class="board-panel is-mobile-active" id="panelNotice" data-panel="notice">
+            <div class="board-header">
+              <h3 class="board-title">
+                공지사항
+              </h3>
+              <span class="board-count" id="noticeCount"></span>
+            </div>
+            <ul class="board-list" id="noticeList"></ul>
+          </div>
+
+          <!-- 업데이트 내역 패널 -->
+          <div class="board-panel" id="panelUpdate" data-panel="update">
+            <div class="board-header">
+              <h3 class="board-title">
+                업데이트 내역
+              </h3>
+              <span class="board-count" id="updateCount"></span>
+            </div>
+            <ul class="board-list" id="updateList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 신뢰 스트립 ===== -->
+  <div class="trust-strip" aria-label="핵심 원칙 강조">
+    <div class="container">
+      <div class="trust-strip-inner">
+        <span class="trust-pill">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          오프라인 기기 저장
+        </span>
+        <span class="trust-pill">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          회원가입 없음
+        </span>
+        <span class="trust-pill">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          개인정보 미수집
+        </span>
+        <span class="trust-pill">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          간편한 백업·복원
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 푸터 / 고객지원 ===== -->
+  <footer class="site-footer" id="support">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-info">
+          <div class="footer-brand-name" data-brand="footerName">한손끝 스튜디오</div>
+          <p class="footer-brand-desc">
+            외부 서버 의존 없이 기기 안에서 안정적으로 완결되는 오프라인 앱입니다.
+          </p>
+        </div>
+
+        <div class="footer-support-box">
+          <div class="footer-support-title">고객지원 및 문의</div>
+          <div class="footer-support-row">
+            <span class="label">이메일 문의</span>
+            <strong data-brand="supportEmail">네이버 메일 준비 중</strong>
+          </div>
+          <div class="footer-support-row" style="margin-top: 8px;">
+            <span class="label">운영 안내</span>
+            <button type="button" class="copy-hint" data-action="support-guide">문의 안내 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <button type="button" data-action="policy" data-policy="privacy">개인정보처리방침</button>
+          <span class="footer-divider" aria-hidden="true"></span>
+          <button type="button" data-action="policy" data-policy="terms">이용약관</button>
+        </div>
+        <p class="footer-copy" data-brand="copyright">&copy; 2026 한손끝 스튜디오. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== 공용 모달 ===== -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-head">
+        <div>
+          <div class="modal-meta" id="modalMeta"></div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="창 닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot">
+        <button type="button" class="btn btn-primary btn-sm" id="modalConfirmBtn">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       브랜드 설정 (추후 브랜드명·문구·이메일 변경 시 이곳만 수정하면 전체 반영)
+       ========================================================================= */
+    const BRAND_CONFIG = {
+      name: '한손끝',
+      shortMaker: '스튜디오',
+      makerName: '한손끝 스튜디오',
+      supportEmail: '네이버 메일 준비 중',
+      copyrightYear: '2026',
+      storeUrl: '', // 정식 출시 후 Google Play URL 입력
+      testerFormUrl: '' // 비공개 테스터 신청 구글 폼 URL 입력
+    };
+
+    /* 시리즈 앱 목록 데이터 */
+    const APPS_DATA = [
+      {
+        id: 'loan',
+        title: `${BRAND_CONFIG.name} 대출`,
+        subTitle: '매니저',
+        version: 'v1.1.1',
+        statusText: '출시 준비 중',
+        statusType: 'emerald',
+        symbolTheme: 'navy',
+        iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>`,
+        shortDesc: '오프라인 대출 이자 계산·상환 관리, 거치 기간·회차별 중도상환/금리 수정, 엑셀 저장을 지원하는 계산기 앱입니다.',
+        features: [
+          '원리금균등 · 원금균등 · 만기일시 상환 계산',
+          '거치 기간 설정 및 회차별 중도상환 · 금리 수정',
+          '상환 일정 엑셀 파일(.xlsx) 저장 지원'
+        ],
+        detailHtml: `
+          <p><strong>${BRAND_CONFIG.name} 대출</strong>은 외부 서버 연결이나 로그인 없이 스마트폰 기기 안에서 안전하게 대출 이자와 상환 일정을 관리할 수 있는 오프라인 계산기입니다.</p>
+          <table class="modal-spec-table">
+            <tr><th>버전 정보</th><td>v1.1.1 (출시 준비 중)</td></tr>
+            <tr><th>지원 환경</th><td>Android (Google Play 연결 예정)</td></tr>
+            <tr><th>저장 방식</th><td>기기 내부 오프라인 저장 (서버 미전송)</td></tr>
+            <tr><th>파일 내보내기</th><td>엑셀(.xlsx) 저장 지원</td></tr>
+          </table>
+          <h4>주요 기능</h4>
+          <ul>
+            <li>상환 방식별(원리금균등, 원금균등, 만기일시) 월 납입금 및 총 이자 계산</li>
+            <li>거치 기간 반영 및 회차별 중도상환 금액 직접 입력</li>
+            <li>변동금리 적용을 위한 특정 회차 이후 금리 수정 기능</li>
+            <li>계산된 상환 일정을 엑셀 파일로 저장해 별도 보관 가능</li>
+          </ul>
+          <div class="modal-callout">
+            본 앱에서 계산된 금액은 입력 조건을 기준으로 산출된 참고용 정보입니다. 실제 금융기관의 납입금 및 이자는 일수 계산 방식, 휴일 조정 등에 따라 소폭 차이가 있을 수 있습니다.
+          </div>
+        `
+      }
+    ];
+
+    /* 공지사항 데이터 */
+    const NOTICE_DATA = [
+      {
+        id: 'n-3',
+        category: '공지',
+        date: '2026-12-20',
+        title: `${BRAND_CONFIG.name} 공식 홈페이지 개설 안내`,
+        bodyHtml: `
+          <p>안녕하세요. 오프라인 앱 브랜드 <strong>${BRAND_CONFIG.name}</strong>입니다.</p>
+          <p>시리즈 앱의 주요 기능 안내, 버전별 업데이트 내역, 정책 공지 등을 한곳에서 편리하게 확인하실 수 있도록 공식 홈페이지를 개설했습니다.</p>
+          <h4>홈페이지 주요 메뉴</h4>
+          <ul>
+            <li><strong>앱 소개:</strong> 출시 준비 중 및 기획 중인 ${BRAND_CONFIG.name} 시리즈 앱 안내</li>
+            <li><strong>공지사항:</strong> 공식 안내, 정책 변경, 스토어 출시 일정 소식</li>
+            <li><strong>업데이트 내역:</strong> 각 앱의 버전별 기능 개선 및 오류 수정 이력</li>
+            <li><strong>고객지원:</strong> 문의 채널 안내 및 개인정보처리방침·이용약관 열람</li>
+          </ul>
+          <p>앞으로도 가볍고 믿을 수 있는 앱으로 찾아뵙겠습니다. 감사합니다.</p>
+        `
+      },
+      {
+        id: 'n-2',
+        category: '정책',
+        date: '2026-12-19',
+        title: '오프라인 기기 저장 정책 안내',
+        bodyHtml: `
+          <p>${BRAND_CONFIG.name} 시리즈의 모든 앱은 <strong>오프라인 기기 저장</strong>을 기본 원칙으로 설계됩니다.</p>
+          <h4>핵심 원칙</h4>
+          <ul>
+            <li>별도의 회원가입이나 로그인 절차 없이 설치 후 즉시 이용할 수 있습니다.</li>
+            <li>사용자가 입력한 대출 정보, 일정, 기록 등은 스마트폰 내부 저장소에만 보관되며 외부 서버로 전송되지 않습니다.</li>
+            <li>개인정보 및 민감한 금융 데이터를 수집하지 않습니다.</li>
+          </ul>
+          <div class="modal-callout">
+            기기 초기화나 앱 삭제 시 기기 내부에 저장된 데이터도 함께 삭제될 수 있으므로, 중요한 기록은 엑셀 저장 등 제공되는 내보내기 기능으로 별도 보관해 주시기 바랍니다.
+          </div>
+        `
+      },
+      {
+        id: 'n-1',
+        category: '안내',
+        date: '2026-12-15',
+        title: `${BRAND_CONFIG.name} 대출 Google Play 출시 준비 안내`,
+        bodyHtml: `
+          <p>${BRAND_CONFIG.name} 시리즈의 첫 번째 앱인 <strong>${BRAND_CONFIG.name} 대출</strong>이 Google Play 정식 출시를 위한 최종 점검 단계에 있습니다.</p>
+          <p>출시가 완료되면 본 홈페이지의 앱 소개 카드 및 상단 버튼을 통해 Google Play 스토어 다운로드 페이지로 바로 연결해 드릴 예정입니다.</p>
+          <p>안정적인 첫 버전을 선보이기 위해 꼼꼼하게 검수하고 있습니다. 조금만 기다려 주세요.</p>
+        `
+      }
+    ];
+
+    /* 업데이트 내역 데이터 (v1.1.1 · v1.1.0) */
+    const UPDATE_DATA = [
+      {
+        id: 'u-111',
+        category: 'v1.1.1',
+        date: '2026-12-21',
+        title: `${BRAND_CONFIG.name} 대출 v1.1.1 업데이트 안내`,
+        bodyHtml: `
+          <p><strong>${BRAND_CONFIG.name} 대출 v1.1.1</strong> 버전에서는 한손끝 리브랜딩과 출시 전 기능·UI가 통합 반영되었습니다.</p>
+          <h4>주요 변경 내용</h4>
+          <ul>
+            <li>거치 기간 공란 기본값 및 미입력 저장 지원</li>
+            <li>설정 하단 버전 배지 단순화</li>
+            <li>우대금리 기본 전체 적용 · 수동 체크리스트 분리 · 홈 카드 단일 표기</li>
+            <li>상단 간편 계산기 추가 및 글자 크기 설정 이동·유지</li>
+          </ul>
+          <div class="modal-callout">
+            비공개 테스트 및 정식 출시 일정에 맞춰 최신 안정화 버전으로 제공됩니다.
+          </div>
+        `
+      },
+      {
+        id: 'u-110',
+        category: 'v1.1.0',
+        date: '이전 버전',
+        title: `${BRAND_CONFIG.name} 대출 v1.1.0 첫 개발 버전 안내`,
+        bodyHtml: `
+          <p><strong>${BRAND_CONFIG.name} 대출 v1.1.0</strong> 첫 개발 버전의 기본 구성입니다.</p>
+          <h4>주요 기능</h4>
+          <ul>
+            <li>오프라인 대출 상환 일정 자동 생성</li>
+            <li>거치 기간 설정 지원</li>
+            <li>이자 계산기 기본 기능 제공</li>
+          </ul>
+        `
+      }
+    ];
+
+    /* 정책 문서 샘플 데이터 */
+    const POLICIES = {
+      privacy: {
+        badge: '약관·정책',
+        title: '개인정보처리방침',
+        date: '시행일: 2026-12-20',
+        bodyHtml: `
+          <p><strong>${BRAND_CONFIG.makerName}</strong>는 이용자의 개인정보를 소중히 여기며, 모든 앱은 <strong>개인정보 미수집 및 오프라인 기기 저장</strong>을 원칙으로 운영됩니다.</p>
+          <h4>1. 수집하는 개인정보 항목</h4>
+          <p>본 브랜드의 오프라인 앱은 회원가입이나 로그인을 요구하지 않으며, 이름·연락처·이메일·금융 계좌 정보 등 어떠한 개인정보도 수집하거나 외부 서버로 전송하지 않습니다.</p>
+          <h4>2. 데이터의 저장 및 보관</h4>
+          <p>이용자가 앱 내에 입력한 계산 조건, 상환 일정, 기록 등 모든 데이터는 이용자 본인의 스마트폰 내부 저장소에만 저장됩니다. 앱을 삭제하거나 기기를 초기화하면 저장된 데이터는 기기에서 함께 삭제됩니다.</p>
+          <h4>3. 제3자 제공 및 위탁</h4>
+          <p>개인정보를 수집하지 않으므로 외부 제3자에게 제공하거나 처리를 위탁하는 개인정보가 없습니다.</p>
+          <h4>4. 비공개 테스터 모집 시 예외 항목</h4>
+          <p>비공개 테스트 신청자에 한해 구글 폼을 통해 <strong>Google Play 계정 이메일</strong>을 수집합니다. 해당 정보는 테스터 등록 및 테스트 안내 목적으로만 사용되며, 테스트 종료 후 지체 없이 파기합니다.</p>
+          <h4>5. 방침의 변경 및 문의</h4>
+          <p>추후 법령 변경이나 서비스 기능 추가 등으로 방침이 변경될 경우, 본 홈페이지 공지사항을 통해 사전 안내합니다. 문의 창구(${BRAND_CONFIG.supportEmail})는 정식 출시 전 별도 공지될 예정입니다.</p>
+        `
+      },
+      terms: {
+        badge: '약관·정책',
+        title: '이용약관',
+        date: '시행일: 2026-12-20',
+        bodyHtml: `
+          <p>본 약관은 <strong>${BRAND_CONFIG.makerName}</strong>가 제공하는 오프라인 앱 및 공식 홈페이지의 이용 조건을 안내합니다.</p>
+          <h4>1. 서비스의 목적</h4>
+          <p>본 브랜드의 앱은 이용자가 일상생활 및 개인 금융 계획에 필요한 계산과 기록을 스마트폰에서 간편하게 수행할 수 있도록 돕는 오프라인 도구입니다.</p>
+          <h4>2. 계산 결과의 참고용 고지</h4>
+          <p>앱에서 산출되는 이자, 상환 금액, 일정 등의 결과는 이용자가 입력한 값을 바탕으로 계산된 참고용 정보입니다. 실제 금융기관의 약정 및 계산 기준과 차이가 있을 수 있으므로, 최종 의사결정 전 해당 기관의 공식 안내를 확인해 주시기 바랍니다.</p>
+          <h4>3. 데이터 관리 책임</h4>
+          <p>모든 데이터는 이용자 기기 내부에만 저장되며 별도의 서버 백업 기능을 제공하지 않습니다. 중요한 기록은 앱 내 내보내기 기능을 통해 이용자가 직접 백업·관리해야 합니다.</p>
+          <h4>4. 약관 변경 안내</h4>
+          <p>필요시 본 약관의 내용은 개정될 수 있으며, 변경 사항은 공식 홈페이지 공지사항을 통해 안내해 드립니다.</p>
+        `
+      }
+    };
+
+    /* ===== DOM 헬퍼 및 초기 렌더링 ===== */
+    function applyBrandConfig() {
+      document.title = `${BRAND_CONFIG.name} | ${BRAND_CONFIG.makerName}`;
+      document.querySelectorAll('[data-brand="name"]').forEach(el => {
+        el.textContent = BRAND_CONFIG.name;
+      });
+      document.querySelectorAll('[data-brand="shortMaker"]').forEach(el => {
+        el.textContent = BRAND_CONFIG.shortMaker;
+      });
+
+      document.querySelectorAll('[data-brand="supportEmail"]').forEach(el => {
+        el.textContent = BRAND_CONFIG.supportEmail;
+      });
+      document.querySelectorAll('[data-brand="footerName"]').forEach(el => {
+        el.textContent = BRAND_CONFIG.makerName;
+      });
+      document.querySelectorAll('[data-brand="copyright"]').forEach(el => {
+        el.textContent = `© ${BRAND_CONFIG.copyrightYear} ${BRAND_CONFIG.makerName}. All rights reserved.`;
+      });
+    }
+
+    function renderApps() {
+      const grid = document.getElementById('appsGrid');
+      const cardsHtml = APPS_DATA.map(app => {
+        const badgeClass = app.statusType === 'emerald' ? 'badge-emerald' : 'badge-navy';
+        const symbolClass = app.symbolTheme === 'emerald' ? 'app-symbol-emerald' : 'app-symbol-navy';
+        const featureItems = app.features.map(f => `<li>${f}</li>`).join('');
+        const downloadLabel = app.id === 'loan' ? '다운로드 (연결 예정)' : '출시 일정 안내';
+        const downloadBtnClass = app.id === 'loan' ? 'btn-emerald-outline' : 'btn-disabled-look';
+
+        return `
+          <article class="app-card">
+            <div class="app-card-top">
+              <div class="app-symbol ${symbolClass}" aria-hidden="true">${app.iconSvg}</div>
+              <div class="status-group">
+                <span class="badge badge-gray">${app.version}</span>
+                <span class="badge ${badgeClass}">${app.statusText}</span>
+              </div>
+            </div>
+            <h3 class="app-name">${app.title}${app.subTitle ? `<span class="app-name-sub">${app.subTitle}</span>` : ''}</h3>
+            <p class="app-desc">${app.shortDesc}</p>
+            <ul class="app-features">${featureItems}</ul>
+            <div class="app-card-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-action="app-detail" data-app-id="${app.id}">상세 보기</button>
+              <button type="button" class="btn ${downloadBtnClass} btn-sm" data-action="store-prep" data-app-title="${app.subTitle ? `${app.title} ${app.subTitle}` : app.title}">${downloadLabel}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const placeholderHtml = `
+        <article class="app-card app-card-placeholder" aria-label="다음 앱 준비 중">
+          <div class="app-symbol app-symbol-muted" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </div>
+          <h3 class="placeholder-title">다음 앱 준비 중</h3>
+          <p class="placeholder-desc">
+            일상에 도움이 되는 다음 앱을 준비하고 있습니다.
+          </p>
+        </article>
+      `;
+
+      grid.innerHTML = cardsHtml + placeholderHtml;
+    }
+
+    function renderBoards() {
+      const noticeList = document.getElementById('noticeList');
+      const updateList = document.getElementById('updateList');
+      document.getElementById('noticeCount').textContent = `총 ${NOTICE_DATA.length}건`;
+      document.getElementById('updateCount').textContent = `총 ${UPDATE_DATA.length}건`;
+
+      noticeList.innerHTML = NOTICE_DATA.map(item => `
+        <li class="board-item">
+          <button type="button" class="board-row-btn" data-action="board-detail" data-board="notice" data-id="${item.id}">
+            <span class="board-row-left">
+              <span class="board-cat cat-notice">${item.category}</span>
+              <span class="board-row-title">${item.title}</span>
+            </span>
+            <span class="board-row-date">${item.date}</span>
+          </button>
+        </li>
+      `).join('');
+
+      updateList.innerHTML = UPDATE_DATA.map(item => `
+        <li class="board-item">
+          <button type="button" class="board-row-btn" data-action="board-detail" data-board="update" data-id="${item.id}">
+            <span class="board-row-left">
+              <span class="board-cat cat-update">${item.category}</span>
+              <span class="board-row-title">${item.title}</span>
+            </span>
+            <span class="board-row-date">${item.date}</span>
+          </button>
+        </li>
+      `).join('');
+    }
+
+    /* ===== 모달 제어 ===== */
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+    let lastFocusedElement = null;
+
+    function openModal({ badge, badgeClass = 'badge-navy', date = '', title, bodyHtml }) {
+      lastFocusedElement = document.activeElement;
+      const badgeHtml = badge ? `<span class="badge ${badgeClass}">${badge}</span>` : '';
+      const dateHtml = date ? `<span class="modal-date">${date}</span>` : '';
+      modalMeta.innerHTML = badgeHtml + dateHtml;
+      modalTitle.textContent = title;
+      modalBody.innerHTML = bodyHtml;
+      modalBackdrop.classList.add('is-open');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('is-open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalConfirmBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+
+    /* ===== 토스트 메시지 ===== */
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('is-show');
+      }, 2400);
+    }
+
+    /* ===== 게시판 모바일 탭 전환 ===== */
+    function switchBoardTab(tabName) {
+      document.querySelectorAll('.board-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      document.querySelectorAll('.board-panel').forEach(panel => {
+        panel.classList.toggle('is-mobile-active', panel.dataset.panel === tabName);
+      });
+    }
+
+    document.querySelectorAll('.board-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchBoardTab(btn.dataset.tab));
+    });
+
+    /* ===== 모바일 햄버거 메뉴 ===== */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const boardTarget = link.dataset.boardNav;
+        if (boardTarget) {
+          switchBoardTab(boardTarget);
+        }
+        closeMobileNav();
+      });
+    });
+
+    /* ===== 이벤트 위임 (앱 상세 / 스토어 안내 / 게시판 / 정책 / 고객지원) ===== */
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-action]');
+      if (!trigger) return;
+
+      const action = trigger.dataset.action;
+
+      if (action === 'app-detail') {
+        const app = APPS_DATA.find(item => item.id === trigger.dataset.appId);
+        if (!app) return;
+        openModal({
+          badge: `${app.version} · ${app.statusText}`,
+          badgeClass: app.statusType === 'emerald' ? 'badge-emerald' : 'badge-navy',
+          title: app.subTitle ? `${app.title} ${app.subTitle}` : app.title,
+          bodyHtml: app.detailHtml
+        });
+      }
+
+      if (action === 'store-prep') {
+        const appTitle = trigger.dataset.appTitle || `${BRAND_CONFIG.name} 앱`;
+        if (BRAND_CONFIG.storeUrl && appTitle.includes('대출')) {
+          showToast('Google Play 스토어 페이지로 연결됩니다.');
+          return;
+        }
+        openModal({
+          badge: '스토어 안내',
+          badgeClass: 'badge-emerald',
+          title: `${appTitle} — Google Play 출시 준비 중`,
+          bodyHtml: `
+            <p>현재 <strong>${appTitle}</strong> 앱은 안정적인 서비스 제공을 위해 Google Play 정식 등록을 준비 중입니다.</p>
+            <p>스토어 심사 및 등록이 완료되면 이 버튼이 Google Play 다운로드 페이지로 바로 연결됩니다.</p>
+            <div class="modal-callout">
+              출시 소식은 홈페이지의 <strong>공지사항</strong> 게시판에서 가장 먼저 안내해 드립니다.
+            </div>
+          `
+        });
+      }
+
+      if (action === 'board-detail') {
+        const source = trigger.dataset.board === 'update' ? UPDATE_DATA : NOTICE_DATA;
+        const post = source.find(item => item.id === trigger.dataset.id);
+        if (!post) return;
+        openModal({
+          badge: post.category,
+          badgeClass: trigger.dataset.board === 'update' ? 'badge-emerald' : 'badge-navy',
+          date: post.date,
+          title: post.title,
+          bodyHtml: post.bodyHtml
+        });
+      }
+
+      if (action === 'policy') {
+        const policy = POLICIES[trigger.dataset.policy];
+        if (!policy) return;
+        openModal({
+          badge: policy.badge,
+          badgeClass: 'badge-navy',
+          date: policy.date,
+          title: policy.title,
+          bodyHtml: policy.bodyHtml
+        });
+      }
+
+      if (action === 'tester-apply') {
+        if (BRAND_CONFIG.testerFormUrl) {
+          window.open(BRAND_CONFIG.testerFormUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        openModal({
+          badge: '테스터 모집',
+          badgeClass: 'badge-emerald',
+          title: '비공개 테스터 모집 안내',
+          bodyHtml: `
+            <p><strong>신청 링크 준비 중입니다.</strong></p>
+            <p>구글 폼 주소가 준비되면 이 버튼에서 바로 신청 페이지로 연결됩니다.</p>
+            <div class="modal-callout">
+              신청 시 <strong>Google Play 계정 이메일</strong>만 수집하며, 테스터 등록 및 안내 목적으로만 사용 후 테스트 종료 즉시 파기합니다.
+            </div>
+          `
+        });
+      }
+
+      if (action === 'support-guide') {
+        openModal({
+          badge: '고객지원',
+          badgeClass: 'badge-navy',
+          title: '문의 채널 운영 안내',
+          bodyHtml: `
+            <p>현재 정식 출시에 맞춰 <strong>${BRAND_CONFIG.makerName}</strong> 공식 네이버 메일을 준비하고 있습니다.</p>
+            <p>공식 네이버 메일 주소가 확정되면 하단 고객지원 영역과 공지사항을 통해 즉시 안내해 드릴 예정입니다.</p>
+            <ul>
+              <li>오류 제보 및 기능 개선 의견</li>
+              <li>업데이트 및 호환성 관련 문의</li>
+            </ul>
+          `
+        });
+      }
+    });
+
+    /* 초기 실행 */
+    applyBrandConfig();
+    renderApps();
+    renderBoards();
+  </script>
+</body>
+</html>
