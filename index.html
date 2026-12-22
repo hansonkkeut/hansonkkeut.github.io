@@ -333,9 +333,14 @@
       border: 1px solid var(--border);
     }
 
-    .btn-disabled-look:hover {
+    .btn-disabled-look:hover:not(:disabled) {
       background-color: #E2E8F0;
       color: var(--text-sub);
+    }
+
+    .btn-disabled-look:disabled {
+      cursor: default;
+      opacity: 0.9;
     }
 
     /* Compact 3-Column Principles Bar */
@@ -433,7 +438,7 @@
     /* ===== App Cards Grid ===== */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
@@ -748,24 +753,6 @@
       background-color: var(--navy);
       border-color: var(--navy);
       color: #FFFFFF;
-    }
-
-    .app-card-sublink {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 8px;
-      width: 100%;
-      padding: 4px 0;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: color 0.14s ease;
-    }
-
-    .app-card-sublink:hover {
-      color: var(--navy);
-      text-decoration: underline;
     }
 
     .board-list {
@@ -1642,14 +1629,16 @@
         features: [
           '원리금균등 · 원금균등 · 만기일시 상환 계산',
           '거치 기간 설정 및 회차별 중도상환 · 금리 수정',
-          '상환 일정 엑셀 파일(.xlsx) 저장 지원'
+          '스플래시 · 생체인증 자동 우선 호출 및 PRO 이용권 배지 단일화',
+          '서버 전송 없는 기기 내 로컬 저장 · 엑셀(.xlsx) 저장'
         ],
         detailHtml: `
-          <p><strong>${BRAND_CONFIG.name} 대출</strong>은 외부 서버 연결이나 로그인 없이 스마트폰 기기 안에서 안전하게 대출 이자와 상환 일정을 관리할 수 있는 오프라인 계산기입니다.</p>
+          <p><strong>${BRAND_CONFIG.name} 대출 매니저</strong>는 외부 서버 연결이나 로그인 없이 스마트폰 기기 안에서 안전하게 대출 이자와 상환 일정을 관리할 수 있는 오프라인 계산기입니다.</p>
           <table class="modal-spec-table">
             <tr><th>버전 정보</th><td>v1.1.2 (비공개 테스트 준비)</td></tr>
             <tr><th>지원 환경</th><td>Android (Google Play 연결 예정)</td></tr>
-            <tr><th>저장 방식</th><td>기기 내부 오프라인 저장 (서버 미전송)</td></tr>
+            <tr><th>저장 방식</th><td>서버 전송 없는 기기 내 로컬 저장</td></tr>
+            <tr><th>보안·편의</th><td>스플래시 · 생체인증 자동 우선 호출 · PRO 이용권</td></tr>
             <tr><th>파일 내보내기</th><td>엑셀(.xlsx) 저장 지원</td></tr>
           </table>
           <h4>주요 기능</h4>
@@ -1657,6 +1646,7 @@
             <li>상환 방식별(원리금균등, 원금균등, 만기일시) 월 납입금 및 총 이자 계산</li>
             <li>거치 기간 반영 및 회차별 중도상환 금액 직접 입력</li>
             <li>변동금리 적용을 위한 특정 회차 이후 금리 수정 기능</li>
+            <li>PRO 이용권 배지 단일화 및 생체인증 자동 우선 호출 적용</li>
             <li>계산된 상환 일정을 엑셀 파일로 저장해 별도 보관 가능</li>
           </ul>
           <div class="modal-callout">
@@ -1669,36 +1659,19 @@
         title: `${BRAND_CONFIG.name} 기프티콘`,
         subTitle: '매니저',
         version: 'v1.0.0',
-        statusText: '개발 중',
+        statusText: '출시 예정',
         statusType: 'navy',
         symbolTheme: 'emerald',
         iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`,
-        shortDesc: '100% 오프라인 기프티콘 보관함·계산대 바코드/원본 보기, 만료 알림과 금액권 잔액 차감을 안전하게 관리하는 앱입니다.',
+        shortDesc: '쿠폰 보관부터 만료 알림, 월간 기록까지 한눈에',
         features: [
-          '계산대 바코드·원본 보기 및 만료 알림(D-7·D-3·D-1)',
-          '금액권 잔액 차감·이력 및 카드/리스트 보기 전환',
-          '보안 잠금(PIN·생체인증·30초 유예 재잠금)'
+          '쿠폰 사진 텍스트 자동 채우기 (유효기간·사용처·상품명·금액) & 선명한 바코드 재출력·자동 최대 밝기',
+          '만료 예정 4카드(전체·7일 내·3일 내·1일 내) & 통합 만료 알림(7일·3일·1일 전)',
+          '월간 기록(전체·미사용·완료·만료) 요약·비율 바 & 섹션 접기·펼치기',
+          '계정·서버 전송 없는 기기 내 저장 & 생체인증 보안 잠금'
         ],
-        detailHtml: `
-          <p><strong>${BRAND_CONFIG.name} 기프티콘 매니저</strong>는 회원가입이나 외부 서버 전송 없이 스마트폰 내부에만 안전하게 기프티콘을 보관하고 관리하는 오프라인 보관함 앱입니다.</p>
-          <table class="modal-spec-table">
-            <tr><th>버전 정보</th><td>v1.0.0 (개발 중)</td></tr>
-            <tr><th>지원 환경</th><td>Android (출시 준비 예정)</td></tr>
-            <tr><th>저장 방식</th><td>100% 오프라인 기기 저장 (서버 미전송)</td></tr>
-            <tr><th>이용 구조</th><td>무료 3장 · Pro(2,900원 1회 결제)</td></tr>
-          </table>
-          <h4>주요 기능</h4>
-          <ul>
-            <li>계산대 바코드·원본 보기 및 만료 알림(D-7·D-3·D-1)</li>
-            <li>금액권 잔액 차감·차감 이력 및 인앱 커스텀 달력</li>
-            <li>선물하기 공유(원본 우선·없으면 바코드 PNG) 및 선물 완료 상태 구분</li>
-            <li>카드형(2열)/리스트형(1열) 보기 전환, 분류·수령경로 기타 직접 입력</li>
-            <li>보안 잠금(4자리 PIN·생체인증·30초 유예 재잠금)</li>
-          </ul>
-          <div class="modal-callout">
-            개발 및 안정화 점검 진행 중이며, 변경 사항은 아래 <strong>업데이트 내역 &gt; 한손끝 기프티콘 매니저</strong> 탭에서 확인하실 수 있습니다.
-          </div>
-        `
+        comingSoon: true,
+        detailHtml: ''
       }
     ];
 
@@ -1744,7 +1717,7 @@
         id: 'n-1',
         category: '안내',
         date: '2026-12-15',
-        title: `${BRAND_CONFIG.name} 대출 Google Play 출시 준비 안내`,
+        title: '대출 앱 출시 준비 안내',
         bodyHtml: `
           <p>${BRAND_CONFIG.name} 시리즈의 첫 번째 앱인 <strong>${BRAND_CONFIG.name} 대출</strong>이 Google Play 정식 출시를 위한 최종 점검 단계에 있습니다.</p>
           <p>출시가 완료되면 본 홈페이지의 앱 소개 카드 및 상단 버튼을 통해 Google Play 스토어 다운로드 페이지로 바로 연결해 드릴 예정입니다.</p>
@@ -1753,20 +1726,21 @@
       }
     ];
 
-    /* 앱별 업데이트 내역 데이터 (절대 섞이지 않도록 앱 ID로 분리) */
+    /* 앱별 업데이트 내역 데이터 */
     const UPDATE_DATA_BY_APP = {
       loan: [
         {
           id: 'loan-112',
           category: 'v1.1.2',
           date: '2026-12-21',
-          title: `${BRAND_CONFIG.name} 대출 v1.1.2 보안 강화 업데이트 안내`,
+          title: '보안 강화 업데이트',
           bodyHtml: `
-            <p><strong>${BRAND_CONFIG.name} 대출 v1.1.2</strong> 버전에서는 보안 기능이 강화되었습니다.</p>
+            <p><strong>${BRAND_CONFIG.name} 대출 v1.1.2</strong> 버전에서는 보안과 화면 완성도가 강화되었습니다.</p>
             <h4>주요 변경 내용</h4>
             <ul>
               <li>백그라운드 복귀 시 보안 재잠금 적용 (홈 버튼·다른 앱 전환 후 복귀)</li>
               <li>최근 앱 미리보기 화면 보호 가림막 적용</li>
+              <li>스플래시 · 생체인증 자동 우선 호출 및 PRO 이용권 배지 단일화</li>
             </ul>
             <div class="modal-callout">
               비공개 테스트 및 정식 출시 일정에 맞춰 최신 안정화 버전으로 제공됩니다.
@@ -1777,7 +1751,7 @@
           id: 'loan-111',
           category: 'v1.1.1',
           date: '2026-12-21',
-          title: `${BRAND_CONFIG.name} 대출 v1.1.1 업데이트 안내`,
+          title: '기능·UI 통합 업데이트',
           bodyHtml: `
             <p><strong>${BRAND_CONFIG.name} 대출 v1.1.1</strong> 버전에서는 한손끝 리브랜딩과 출시 전 기능·UI가 통합 반영되었습니다.</p>
             <h4>주요 변경 내용</h4>
@@ -1796,7 +1770,7 @@
           id: 'loan-110',
           category: 'v1.1.0',
           date: '이전 버전',
-          title: `${BRAND_CONFIG.name} 대출 v1.1.0 첫 개발 버전 안내`,
+          title: '첫 개발 버전 안내',
           bodyHtml: `
             <p><strong>${BRAND_CONFIG.name} 대출 v1.1.0</strong> 첫 개발 버전의 기본 구성입니다.</p>
             <h4>주요 기능</h4>
@@ -1812,20 +1786,19 @@
         {
           id: 'gifticon-100',
           category: 'v1.0.0',
-          date: '2026-12-21',
-          title: `${BRAND_CONFIG.name} 기프티콘 매니저 v1.0.0 첫 개발 버전 안내`,
+          date: '2026-12-22',
+          title: '출시 예정 안내',
           bodyHtml: `
-            <p><strong>${BRAND_CONFIG.name} 기프티콘 매니저 v1.0.0</strong> 첫 개발 버전의 주요 구성입니다.</p>
-            <h4>주요 변경 내용</h4>
+            <p><strong>${BRAND_CONFIG.name} 기프티콘 매니저 v1.0.0</strong> 출시 예정 버전의 주요 구성입니다.</p>
+            <h4>주요 내용</h4>
             <ul>
-              <li>첫 개발 버전 (100% 오프라인 기프티콘 보관함·계산대 바코드/원본 보기)</li>
-              <li>만료 알림(D-7·D-3·D-1), 금액권 잔액 차감·차감 이력, 인앱 커스텀 달력</li>
-              <li>선물하기 공유(원본 우선·없으면 바코드 PNG) 및 선물 완료 상태 구분</li>
-              <li>카드형(2열)/리스트형(1열) 보기 전환, 분류·수령경로 기타 직접 입력</li>
-              <li>보안 잠금(4자리 PIN·생체인증·30초 유예 재잠금), 무료 3장·Pro(2,900원 1회 결제) 구조</li>
+              <li>쿠폰 사진 텍스트 자동 채우기 (유효기간·사용처·상품명·금액) &amp; 선명한 바코드 재출력·자동 최대 밝기</li>
+              <li>만료 예정 4카드(전체·7일 내·3일 내·1일 내) &amp; 통합 만료 알림(7일·3일·1일 전)</li>
+              <li>월간 기록(전체·미사용·완료·만료) 요약·비율 바 &amp; 섹션 접기·펼치기</li>
+              <li>계정·서버 전송 없는 기기 내 저장 &amp; 생체인증 보안 잠금</li>
             </ul>
             <div class="modal-callout">
-              현재 개발 진행 중이며, 비공개 테스트 및 출시 일정은 공지사항을 통해 안내해 드릴 예정입니다.
+              현재 출시 예정 상태이며, 정식 출시 일정은 공지사항을 통해 안내해 드릴 예정입니다.
             </div>
           `
         }
@@ -1897,45 +1870,34 @@
         const badgeClass = app.statusType === 'emerald' ? 'badge-emerald' : 'badge-navy';
         const symbolClass = app.symbolTheme === 'emerald' ? 'app-symbol-emerald' : 'app-symbol-navy';
         const featureItems = app.features.map(f => `<li>${f}</li>`).join('');
-        const downloadLabel = app.id === 'loan' ? '다운로드 (연결 예정)' : '출시 일정 안내';
-        const downloadBtnClass = app.id === 'loan' ? 'btn-emerald-outline' : 'btn-disabled-look';
+        const versionBadge = app.version ? `<span class="badge badge-gray">${app.version}</span>` : '';
+        const actionsHtml = app.comingSoon
+          ? `<div class="app-card-actions single">
+              <button type="button" class="btn btn-disabled-look btn-sm" disabled aria-disabled="true">출시 예정</button>
+            </div>`
+          : `<div class="app-card-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-action="app-detail" data-app-id="${app.id}">상세 보기</button>
+              <button type="button" class="btn btn-emerald-outline btn-sm" data-action="jump-updates" data-update-app="${app.id}">업데이트 내역</button>
+            </div>`;
 
         return `
           <article class="app-card">
             <div class="app-card-top">
               <div class="app-symbol ${symbolClass}" aria-hidden="true">${app.iconSvg}</div>
               <div class="status-group">
-                <span class="badge badge-gray">${app.version}</span>
+                ${versionBadge}
                 <span class="badge ${badgeClass}">${app.statusText}</span>
               </div>
             </div>
             <h3 class="app-name">${app.title}${app.subTitle ? `<span class="app-name-sub">${app.subTitle}</span>` : ''}</h3>
             <p class="app-desc">${app.shortDesc}</p>
             <ul class="app-features">${featureItems}</ul>
-            <div class="app-card-actions">
-              <button type="button" class="btn btn-outline btn-sm" data-action="app-detail" data-app-id="${app.id}">상세 보기</button>
-              <button type="button" class="btn ${downloadBtnClass} btn-sm" data-action="jump-updates" data-update-app="${app.id}">업데이트 내역</button>
-            </div>
+            ${actionsHtml}
           </article>
         `;
       }).join('');
 
-      const placeholderHtml = `
-        <article class="app-card app-card-placeholder" aria-label="다음 앱 준비 중">
-          <div class="app-symbol app-symbol-muted" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
-          </div>
-          <h3 class="placeholder-title">다음 앱 준비 중</h3>
-          <p class="placeholder-desc">
-            일상에 도움이 되는 다음 앱을 준비하고 있습니다.
-          </p>
-        </article>
-      `;
-
-      grid.innerHTML = cardsHtml + placeholderHtml;
+      grid.innerHTML = cardsHtml;
     }
 
     let activeUpdateApp = 'loan';
